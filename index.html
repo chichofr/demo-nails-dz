@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  STUDIO NAILS — VERSION ROSE ÉLÉGANTE v1.0                  ║
+║  Design : Inspiré Rosy Institut (fond clair, rose/mauve)    ║
+║  Fonctions : Réservation · Admin · WhatsApp · Excel · Photos ║
+║  Admin : admin2025                                           ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>صالون الأظافر — الجزائر — Onglerie Professionnelle Algérie</title>
+<meta name="description" content="Studio onglerie professionnel. Pose gel, nail art créatif, manucure spa. Réservation en ligne 24h/24.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+/* ═══════════════════════════════
+   PALETTE ROSE ÉLÉGANTE
+═══════════════════════════════ */
+:root{
+  /* Fonds */
+  --bg:       #fdf8f8;
+  --bg2:      #ffffff;
+  --bg3:      #fef0f3;
+  --bg4:      #fde8ed;
+
+  /* Rose / Mauve */
+  --rose:     #c0637a;
+  --rose-lt:  #e8a0b4;
+  --rose-dk:  #8a3a52;
+  --rose-grd: linear-gradient(135deg,#d4708a,#a04060);
+  --mauve:    #b06080;
+  --mauve-lt: #f5e0e8;
+
+  /* Textes */
+  --txt:      #2a1a20;
+  --txt-md:   #6a4455;
+  --txt-lt:   #a08090;
+  --txt-vlt:  #c8b0bc;
+
+  /* Bordures */
+  --border:   rgba(192,99,122,.12);
+  --border2:  rgba(192,99,122,.25);
+
+  /* Ombres */
+  --sh-sm:    0 2px 12px rgba(192,99,122,.08);
+  --sh-md:    0 4px 24px rgba(192,99,122,.12);
+  --sh-lg:    0 8px 40px rgba(192,99,122,.16);
+
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:50px;
+  --tf:.2s ease; --tm:.35s cubic-bezier(.25,.8,.25,1); --tp:.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ═══════════════════════════════
+   BASE
+═══════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);color:var(--txt);
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+ul{list-style:none}
+
+/* ═══════════════════════════════
+   NAVBAR
+═══════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  height:64px;background:rgba(253,248,248,.95);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;transition:box-shadow var(--tm);
+}
+#navbar.scrolled{box-shadow:var(--sh-md)}
+
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-img{
+  width:46px;height:46px;border-radius:12px;object-fit:cover;
+  border:2px solid var(--border2);
+  background:var(--bg3);display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.nav-logo-img img{width:100%;height:100%;object-fit:cover}
+.nav-logo-img-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.nav-logo-txt{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--txt);
+}
+.nav-logo-txt em{color:var(--rose);font-style:italic}
+
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--txt-lt);
+  transition:color var(--tf);letter-spacing:.02em;
+}
+.nav-links a:hover{color:var(--rose)}
+
+.nav-right{display:flex;align-items:center;gap:8px}
+
+.btn-admin-nav{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r-pill);padding:8px 16px;
+  font-size:12px;font-weight:700;color:var(--txt-md);
+  transition:all var(--tf);white-space:nowrap;
+}
+.btn-admin-nav:hover{background:var(--mauve-lt);border-color:var(--rose);color:var(--rose)}
+.btn-admin-nav svg{width:14px;height:14px;fill:currentColor}
+
+.btn-book-nav{
+  background:var(--rose-grd);color:#fff;border:none;
+  border-radius:var(--r-pill);padding:9px 20px;
+  font-size:13px;font-weight:700;
+  box-shadow:0 3px 14px rgba(192,99,122,.35);
+  transition:all var(--tf);white-space:nowrap;
+}
+.btn-book-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(192,99,122,.45)}
+
+/* Hamburger */
+.hamburger{
+  display:none;flex-direction:column;justify-content:center;
+  gap:5px;width:36px;height:36px;background:none;border:none;padding:4px;
+}
+.hamburger span{
+  display:block;height:2px;border-radius:2px;background:var(--txt);
+  transition:all var(--tf);transform-origin:center;
+}
+.hamburger span:nth-child(1){width:22px}
+.hamburger span:nth-child(2){width:14px}
+.hamburger span:nth-child(3){width:22px}
+.hamburger.open span:nth-child(1){width:22px;transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){width:22px;transform:rotate(-45deg) translate(4px,-4px)}
+
+/* Menu mobile */
+.mobile-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;z-index:899;
+  background:rgba(253,248,248,.98);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--sh-md);
+  transform:translateY(-6px);opacity:0;
+  transition:all var(--tf);pointer-events:none;
+}
+.mobile-menu.open{display:block;transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-menu nav a{
+  display:block;padding:14px 24px;font-size:16px;font-weight:500;
+  color:var(--txt-md);border-bottom:1px solid var(--border);
+  transition:color var(--tf),background var(--tf);
+}
+.mobile-menu nav a:hover{color:var(--rose);background:var(--bg3)}
+.mobile-menu-foot{padding:14px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-mob-book{
+  grid-column:1/-1;width:100%;padding:14px;
+  background:var(--rose-grd);color:#fff;border:none;
+  border-radius:var(--r-md);font-size:15px;font-weight:700;
+  box-shadow:0 4px 14px rgba(192,99,122,.35);
+}
+.btn-mob-admin{
+  width:100%;padding:12px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:var(--r-md);
+  font-size:13px;font-weight:700;color:var(--txt-md);
+  transition:all var(--tf);
+}
+.btn-mob-admin:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero{
+  padding-top:64px;position:relative;overflow:hidden;
+}
+.hero-img-wrap{
+  position:relative;height:420px;overflow:hidden;
+}
+.hero-img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center 60%;
+  filter:brightness(.55) saturate(1.1);
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,var(--bg) 0%,rgba(253,248,248,.3) 40%,transparent 70%);
+}
+.hero-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0 28px 36px;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,9vw,72px);
+  font-weight:700;line-height:1.0;
+  color:#fff;margin-bottom:8px;
+}
+.hero-title em{color:var(--rose-lt);font-style:italic;display:block}
+.hero-sub-txt{
+  font-size:14px;color:rgba(255,255,255,.75);margin-bottom:20px;
+}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-hero-main{
+  display:flex;align-items:center;gap:8px;
+  background:var(--rose-grd);color:#fff;border:none;
+  border-radius:var(--r-pill);padding:13px 28px;
+  font-size:14px;font-weight:700;
+  box-shadow:0 4px 18px rgba(192,99,122,.45);
+  transition:all var(--tm);
+}
+.btn-hero-main:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,99,122,.55)}
+.btn-hero-sec{
+  background:rgba(255,255,255,.15);color:#fff;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:var(--r-pill);padding:12px 24px;
+  font-size:14px;font-weight:500;
+  backdrop-filter:blur(8px);transition:all var(--tf);
+}
+.btn-hero-sec:hover{background:rgba(255,255,255,.25)}
+
+/* Badge ouvert */
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.3);border-radius:var(--r-pill);
+  padding:6px 14px;margin-bottom:14px;
+  font-size:12px;font-weight:600;color:#fff;
+}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:#4caf50;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ═══════════════════════════════
+   BADGES INFOS
+═══════════════════════════════ */
+.badges-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:20px 20px 0;justify-content:center;
+}
+.info-badge{
+  display:flex;align-items:center;gap:6px;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r-pill);padding:7px 14px;
+  font-size:12px;font-weight:500;color:var(--txt-md);
+  box-shadow:var(--sh-sm);transition:all var(--tf);
+}
+.info-badge:hover{border-color:var(--rose);color:var(--rose)}
+.info-badge.open{color:#2e7d32}
+
+/* ═══════════════════════════════
+   LAYOUT
+═══════════════════════════════ */
+.main-wrap{
+  max-width:1100px;margin:0 auto;
+  padding:0 20px 100px;
+  display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;
+}
+
+/* ═══════════════════════════════
+   SECTION TITLE
+═══════════════════════════════ */
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;color:var(--txt);margin-bottom:6px;
+}
+.sec-title em{color:var(--rose);font-style:italic}
+.sec-sub{font-size:13px;color:var(--txt-lt);margin-bottom:20px}
+.rose-hr{
+  height:2px;border-radius:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,var(--rose),var(--rose-lt),transparent);
+}
+
+/* ═══════════════════════════════
+   CARTE
+═══════════════════════════════ */
+.card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-xl);margin-bottom:16px;overflow:hidden;
+  box-shadow:var(--sh-sm);transition:box-shadow var(--tm);
+}
+.card:hover{box-shadow:var(--sh-md)}
+.card-head{
+  padding:22px 22px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.card-lk{
+  font-size:13px;font-weight:700;color:var(--rose);
+  background:none;border:none;cursor:pointer;transition:color var(--tf);
+}
+.card-lk:hover{color:var(--rose-dk)}
+.card-body{padding:0 22px 22px}
+
+/* ═══════════════════════════════
+   PRESTATIONS
+═══════════════════════════════ */
+.svc-cat-lbl{
+  font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--rose);margin:16px 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.svc-cat-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+
+.svc-row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:8px;cursor:pointer;transition:all var(--tf);}
+.svc-row:hover{border-color:var(--rose-lt);background:var(--bg3);box-shadow:var(--sh-sm)}
+
+.svc-thumb-wrap{position:relative;width:60px;height:60px;flex-shrink:0;min-width:60px}
+.svc-thumb{width:60px;height:60px;border-radius:12px;object-fit:cover;border:1px solid var(--border2);}
+.svc-thumb-ov{
+  position:absolute;inset:0;border-radius:12px;
+  background:rgba(192,99,122,.6);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity var(--tf);
+}
+.svc-thumb-wrap:hover .svc-thumb-ov{opacity:1}
+.svc-thumb-ov svg{width:18px;height:18px;fill:#fff}
+.svc-thumb-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;border-radius:12px}
+
+.svc-info{flex:1;min-width:0;overflow:hidden}
+.svc-name{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px;line-height:1.3}
+.svc-desc{font-size:12px;color:var(--txt-lt);line-height:1.4}
+.svc-dur{font-size:11px;color:var(--txt-vlt);white-space:nowrap;margin-right:6px}
+.svc-price{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--rose);white-space:nowrap;
+}
+.svc-price sub{font-size:11px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--txt-lt)}
+.svc-btn-add{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:var(--rose-grd);color:#fff;border:none;
+  font-size:20px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(192,99,122,.35);transition:all var(--tf);
+}
+.svc-btn-add:hover{transform:rotate(90deg) scale(1.1)}
+
+/* ═══════════════════════════════
+   GALERIE
+═══════════════════════════════ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  padding:0 22px 22px;
+}
+.g-cell{
+  aspect-ratio:1;border-radius:12px;overflow:hidden;
+  position:relative;cursor:zoom-in;border:1px solid var(--border);
+}
+.g-cell img{width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;filter:brightness(.95)}
+.g-cell:hover img{transform:scale(1.08);filter:brightness(1)}
+.g-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(192,99,122,.7) 0%,transparent 60%);
+  opacity:0;transition:opacity var(--tm);
+  display:flex;align-items:flex-end;padding:8px 10px;
+}
+.g-cell:hover .g-over{opacity:1}
+.g-lbl{font-size:11px;font-weight:600;color:#fff}
+
+/* ═══════════════════════════════
+   AVIS
+═══════════════════════════════ */
+.avis-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:16px 18px;margin-bottom:10px;
+  box-shadow:var(--sh-sm);
+}
+.avis-stars{color:#f5a623;font-size:16px;margin-bottom:8px}
+.avis-txt{font-size:14px;color:var(--txt-md);line-height:1.7;margin-bottom:10px;font-style:italic}
+.avis-author{font-size:13px;font-weight:700;color:var(--txt)}
+.btn-google{
+  width:100%;padding:12px;
+  background:var(--bg);border:1px solid var(--border2);
+  border-radius:var(--r-md);font-size:13px;font-weight:600;color:var(--rose);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all var(--tf);margin-top:8px;
+}
+.btn-google:hover{background:var(--bg3);border-color:var(--rose)}
+
+/* ═══════════════════════════════
+   FAQ
+═══════════════════════════════ */
+.faq-item{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-md);margin-bottom:8px;overflow:hidden;
+}
+.faq-q{
+  width:100%;padding:14px 16px;background:none;border:none;
+  text-align:left;font-size:14px;font-weight:600;color:var(--txt);
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;transition:color var(--tf);
+}
+.faq-q:hover{color:var(--rose)}
+.faq-q span{font-size:18px;color:var(--rose-lt)}
+.faq-a{
+  display:none;padding:0 16px 14px;
+  font-size:13px;color:var(--txt-md);line-height:1.7;
+}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span{transform:rotate(180deg);display:inline-block}
+
+/* ═══════════════════════════════
+   HORAIRES
+═══════════════════════════════ */
+.h-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.h-row:last-child{border-bottom:none}
+.h-day{font-weight:500;color:var(--txt-md)}
+.h-day.today{color:var(--rose);font-weight:700}
+.h-time{color:var(--txt-lt)}
+.h-closed{
+  background:var(--bg3);color:var(--rose);
+  border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700;
+}
+.badge-ouvert{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(46,125,50,.1);color:#2e7d32;
+  border-radius:8px;font-size:9px;font-weight:800;
+  letter-spacing:.06em;padding:2px 7px;text-transform:uppercase;margin-left:6px;
+}
+
+/* ═══════════════════════════════
+   MAP
+═══════════════════════════════ */
+.map-wrap iframe{width:100%;height:200px;border:none;display:block;border-radius:0 0 var(--r-xl) var(--r-xl)}
+.map-placeholder{
+  height:200px;background:var(--bg3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--txt-lt);
+  border-radius:0 0 var(--r-xl) var(--r-xl);
+}
+.map-bar{padding:14px 22px}
+.map-addr{font-size:14px;font-weight:600;color:var(--txt)}
+.map-city{font-size:13px;color:var(--txt-lt);margin-bottom:10px}
+.btn-maps{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:10px;background:var(--bg);
+  border:1px solid var(--border2);border-radius:var(--r-sm);
+  font-size:13px;font-weight:600;color:var(--rose);
+  transition:all var(--tf);
+}
+.btn-maps:hover{background:var(--bg3)}
+
+/* ═══════════════════════════════
+   SIDEBAR WIDGET RÉSERVATION
+═══════════════════════════════ */
+.sidebar{position:sticky;top:76px}
+
+.bw{background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-xl);margin-bottom:16px;overflow:hidden;box-shadow:var(--sh-md)}
+.bw-top{
+  background:linear-gradient(135deg,#c0637a,#8a3a52);
+  padding:24px 20px;text-align:center;position:relative;overflow:hidden;
+}
+.bw-top::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.12),transparent 60%)}
+.bw-logo{
+  width:54px;height:54px;border-radius:14px;object-fit:cover;
+  margin:0 auto 10px;display:block;
+  border:2px solid rgba(255,255,255,.3);
+  position:relative;z-index:1;font-size:28px;
+  background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+}
+.bw-logo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.bw-title{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:#fff;
+  margin-bottom:3px;position:relative;z-index:1;
+}
+.bw-title em{font-style:italic;color:rgba(255,255,255,.8)}
+.bw-sub{font-size:11px;color:rgba(255,255,255,.6);position:relative;z-index:1}
+
+.bw-body{padding:18px}
+.bw-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--txt-lt);margin-bottom:6px}
+.bw-field{margin-bottom:14px}
+.bw-sel,.bw-inp{
+  width:100%;padding:10px 13px;background:var(--bg);
+  border:1px solid var(--border2);border-radius:var(--r-md);
+  font-size:14px;color:var(--txt);outline:none;appearance:none;
+  transition:border-color var(--tf);
+}
+.bw-sel:focus,.bw-inp:focus{border-color:var(--rose)}
+
+.date-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.d-btn{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:8px 2px;text-align:center;
+  cursor:pointer;transition:all var(--tf);
+}
+.d-btn:hover{border-color:var(--rose-lt)}
+.d-btn.active{background:var(--rose-grd);border-color:transparent;color:#fff}
+.d-name{font-size:8px;font-weight:700;letter-spacing:.04em;color:var(--txt-lt)}
+.d-num{font-size:16px;font-weight:700;color:var(--txt);margin:2px 0}
+.d-slots{font-size:8px;color:var(--rose)}
+.d-btn.active .d-name,.d-btn.active .d-num,.d-btn.active .d-slots{color:#fff}
+
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.t-slot{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:9px 3px;text-align:center;
+  cursor:pointer;font-size:12px;font-weight:500;color:var(--txt-md);
+  transition:all var(--tf);
+}
+.t-slot:hover{border-color:var(--rose);color:var(--rose)}
+.t-slot.active{background:var(--rose-grd);border-color:transparent;color:#fff}
+.t-slot.taken{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+
+.bw-cta{
+  width:100%;padding:14px;background:var(--rose-grd);color:#fff;border:none;
+  border-radius:var(--r-md);font-size:15px;font-weight:700;
+  box-shadow:0 4px 18px rgba(192,99,122,.4);
+  transition:all var(--tm);margin-top:14px;margin-bottom:8px;
+}
+.bw-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(192,99,122,.5)}
+.bw-note{font-size:11px;color:var(--txt-lt);text-align:center}
+
+/* Contact sidebar */
+.contact-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:16px 18px;box-shadow:var(--sh-sm);
+}
+.c-item{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--border)}
+.c-item:last-child{border-bottom:none}
+.c-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:var(--bg3);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.c-lbl{font-size:10px;color:var(--txt-lt);margin-bottom:1px;letter-spacing:.04em}
+.c-val{font-size:13px;font-weight:600;color:var(--txt-md);transition:color var(--tf)}
+.c-val:hover{color:var(--rose)}
+
+/* ═══════════════════════════════
+   WHATSAPP
+═══════════════════════════════ */
+#btn-wa{
+  position:fixed;bottom:24px;right:20px;z-index:800;
+  width:56px;height:56px;border-radius:50%;border:none;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.45);
+  animation:waFloat 3s ease-in-out infinite;
+  transition:background var(--tf),transform var(--tf);
+}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#btn-wa:hover{background:#20bb5a;animation:none;transform:scale(1.1)}
+#btn-wa svg{width:26px;height:26px;fill:#fff}
+
+/* ═══════════════════════════════
+   MODAL
+═══════════════════════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:1100;
+  background:rgba(42,26,32,.5);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.overlay.open{display:flex}
+.modal-box{
+  width:100%;max-width:500px;max-height:92vh;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 20px 60px rgba(192,99,122,.2);
+  animation:pop var(--tp);overflow-y:auto;
+}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-top{
+  background:linear-gradient(135deg,#c0637a,#8a3a52);
+  padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-start;
+}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:3px}
+.modal-title em{font-style:italic;color:rgba(255,255,255,.8)}
+.modal-sub{font-size:12px;color:rgba(255,255,255,.6)}
+.modal-x{
+  background:rgba(255,255,255,.15);border:none;color:#fff;
+  width:34px;height:34px;border-radius:50%;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--tf);flex-shrink:0;
+}
+.modal-x:hover{background:rgba(255,255,255,.3)}
+.steps-bar{display:flex;gap:5px;padding:14px 24px 0;background:var(--bg2)}
+.step-bar{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background var(--tm)}
+.step-bar.done{background:var(--rose-grd)}
+.modal-body{padding:18px 24px 24px}
+.m-step{display:none}.m-step.active{display:block}
+.step-lbl{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.m-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-field{margin-bottom:11px}
+.m-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-lt);margin-bottom:6px}
+.m-inp,.m-sel,.m-area{
+  width:100%;padding:10px 13px;background:var(--bg);
+  border:1px solid var(--border2);border-radius:var(--r-md);
+  font-size:14px;color:var(--txt);outline:none;transition:border-color var(--tf);
+}
+.m-inp:focus,.m-sel:focus,.m-area:focus{border-color:var(--rose)}
+.m-area{resize:vertical;min-height:68px}
+.m-actions{display:flex;gap:8px;margin-top:16px}
+.btn-m-next{
+  flex:1;padding:12px;background:var(--rose-grd);color:#fff;border:none;
+  border-radius:var(--r-md);font-size:14px;font-weight:700;
+  box-shadow:0 3px 12px rgba(192,99,122,.35);transition:all var(--tf);
+}
+.btn-m-next:hover{transform:translateY(-1px)}
+.btn-m-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-m-confirm{
+  flex:1;padding:12px;
+  background:linear-gradient(135deg,#3d8c40,#2d7d32);color:#fff;border:none;
+  border-radius:var(--r-md);font-size:14px;font-weight:700;
+  box-shadow:0 3px 12px rgba(45,125,50,.3);transition:all var(--tf);
+}
+.btn-m-confirm:hover{transform:translateY(-1px)}
+.btn-m-confirm:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-m-back{
+  padding:12px 16px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt-lt);transition:all var(--tf);
+}
+.btn-m-back:hover{border-color:var(--rose);color:var(--rose)}
+.recap-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:12px}
+.recap-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.recap-row:last-child{border-bottom:none}
+.recap-k{color:var(--txt-lt)}
+.recap-v{font-weight:600;color:var(--txt);text-align:right;max-width:65%}
+.recap-price{font-family:'Playfair Display',serif;font-size:18px;color:var(--rose)}
+.modal-note{font-size:11px;color:var(--txt-lt);text-align:center;margin-top:9px}
+.success-wrap{text-align:center;padding:16px 0}
+.success-icon{font-size:52px;margin-bottom:14px;display:block}
+.success-h{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--txt);margin-bottom:10px}
+.success-h em{color:var(--rose);font-style:italic}
+.success-p{font-size:14px;color:var(--txt-md);line-height:1.8}
+
+/* ═══════════════════════════════
+   ADMIN
+═══════════════════════════════ */
+#admin-overlay{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(42,26,32,.6);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:12px;
+}
+#admin-overlay.open{display:flex}
+.admin-panel{
+  width:100%;max-width:860px;max-height:94vh;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 20px 60px rgba(192,99,122,.2);
+  animation:pop var(--tp);
+}
+.admin-topbar{
+  background:linear-gradient(135deg,#c0637a,#8a3a52);
+  padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.admin-top-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff}
+.admin-top-title em{font-style:italic;color:rgba(255,255,255,.8)}
+.admin-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background var(--tf);flex-shrink:0}
+.admin-close:hover{background:rgba(255,255,255,.3)}
+.admin-login{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px}
+.al-icon{font-size:48px;margin-bottom:16px}
+.al-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--txt);margin-bottom:5px}
+.al-sub{font-size:13px;color:var(--txt-lt);margin-bottom:24px;text-align:center}
+.al-field{width:100%;max-width:280px;margin-bottom:12px}
+.al-inp{width:100%;padding:12px 15px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-md);font-size:15px;color:var(--txt);outline:none;transition:border-color var(--tf)}
+.al-inp:focus{border-color:var(--rose)}
+.btn-al{background:var(--rose-grd);color:#fff;border:none;border-radius:var(--r-md);padding:12px 40px;font-size:15px;font-weight:700;box-shadow:0 3px 12px rgba(192,99,122,.35);transition:all var(--tf)}
+.btn-al:hover{transform:translateY(-1px)}
+.al-err{color:#c62828;font-size:13px;margin-top:10px;display:none}
+.al-hint{font-size:11px;color:var(--txt-lt);margin-top:12px}
+.admin-tabs{display:flex;background:var(--bg);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.admin-tab{flex:1;min-width:80px;padding:12px 8px;border:none;background:transparent;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-lt);border-bottom:2px solid transparent;cursor:pointer;transition:all var(--tf);white-space:nowrap}
+.admin-tab.active{color:var(--rose);border-bottom-color:var(--rose);background:var(--bg2)}
+.admin-scroll{flex:1;overflow-y:auto}
+.admin-area{padding:22px}
+.atab{display:none}.atab.active{display:block}
+.admin-st{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--txt);margin-bottom:14px}
+.admin-st em{color:var(--rose);font-style:italic}
+.af-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.af-field{margin-bottom:10px}
+.af-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-lt);margin-bottom:6px}
+.af-inp,.af-sel,.af-area{width:100%;padding:10px 13px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-md);font-size:14px;color:var(--txt);outline:none;transition:border-color var(--tf)}
+.af-inp:focus,.af-sel:focus,.af-area:focus{border-color:var(--rose)}
+.af-area{resize:vertical;min-height:66px}
+.btn-af{width:100%;padding:11px;background:var(--rose-grd);color:#fff;border:none;border-radius:var(--r-md);font-size:14px;font-weight:700;box-shadow:0 3px 12px rgba(192,99,122,.3);transition:all var(--tf);margin-top:4px}
+.btn-af:hover{transform:translateY(-1px)}
+.btn-af-outline{width:100%;padding:11px;background:var(--bg);border:1px solid var(--border2);color:var(--txt-md);border-radius:var(--r-md);font-size:14px;font-weight:700;transition:all var(--tf);margin-top:4px}
+.btn-af-outline:hover{border-color:var(--rose);color:var(--rose)}
+.af-ok{display:none;background:rgba(46,125,50,.08);border-left:2px solid #2e7d32;color:#2e7d32;border-radius:0 6px 6px 0;padding:10px 14px;font-size:13px;margin-top:8px}
+.af-sep{height:1px;margin:18px 0;background:linear-gradient(90deg,var(--rose-lt),var(--border),transparent)}
+.af-info{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r-md);padding:14px 16px;margin-bottom:14px}
+.af-info-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin-bottom:7px}
+.af-info-text{font-size:12px;color:var(--txt-lt);line-height:1.75}
+.af-info-text a{color:var(--rose);font-weight:600}
+.af-info-text code{background:var(--bg2);padding:1px 5px;border-radius:3px;font-size:11px}
+.asvc-item{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:11px 13px;margin-bottom:8px;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.asvc-thumb{width:46px;height:46px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1px solid var(--border2)}
+.asvc-info{flex:1;min-width:0}
+.asvc-name{font-size:14px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asvc-meta{font-size:11px;color:var(--rose);margin-top:2px}
+.asvc-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--rose);margin:0 8px;white-space:nowrap}
+.btn-del{background:rgba(198,40,40,.08);color:#c62828;border:1px solid rgba(198,40,40,.2);padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;transition:all var(--tf)}
+.btn-del:hover{background:#c62828;border-color:#c62828;color:#fff}
+.af-thumb-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.af-thumb-preview{width:56px;height:56px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;border:1px solid var(--border2)}
+.btn-af-photo{display:flex;align-items:center;gap:7px;position:relative;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-sm);padding:9px 14px;font-size:13px;font-weight:600;color:var(--txt-md);cursor:pointer;transition:all var(--tf)}
+.btn-af-photo:hover{border-color:var(--rose);color:var(--rose)}
+.btn-af-photo input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.btn-af-photo svg{width:15px;height:15px;fill:currentColor}
+.rdv-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.btn-export{display:flex;align-items:center;gap:7px;background:rgba(46,125,50,.1);border:1px solid rgba(46,125,50,.25);color:#2e7d32;border-radius:var(--r-md);padding:9px 18px;font-size:12px;font-weight:700;transition:all var(--tf)}
+.btn-export:hover{background:rgba(46,125,50,.2);transform:translateY(-1px)}
+.rdv-search{padding:9px 13px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-md);font-size:14px;color:var(--txt);outline:none;width:230px;max-width:100%;transition:border-color var(--tf)}
+.rdv-search:focus{border-color:var(--rose)}
+.rdv-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px;border-left:3px solid var(--rose);transition:all var(--tf);animation:slideIn .3s ease}
+.rdv-card:hover{border-color:var(--border2);box-shadow:var(--sh-sm)}
+.rdv-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.rdv-client{font-size:15px;font-weight:600;color:var(--txt)}
+.rdv-date{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--rose)}
+.rdv-badge{display:inline-block;background:var(--bg3);color:var(--rose);border-radius:8px;padding:2px 9px;font-size:11px;font-weight:600;margin-bottom:5px}
+.rdv-det{font-size:12px;color:var(--txt-lt);line-height:1.8}
+.btn-del-rdv{background:rgba(198,40,40,.08);color:#c62828;border:1px solid rgba(198,40,40,.15);padding:5px 11px;border-radius:6px;font-size:11px;font-weight:700;margin-top:8px;transition:all var(--tf)}
+.btn-del-rdv:hover{background:#c62828;border-color:#c62828;color:#fff}
+.rdv-empty{text-align:center;padding:40px 20px;color:var(--txt-lt)}
+.rdv-empty-icon{font-size:48px;margin-bottom:12px;display:block;opacity:.5}
+.photo-upload-zone{border:2px dashed var(--border2);border-radius:var(--r-md);padding:22px;text-align:center;cursor:pointer;transition:all var(--tf);background:var(--bg3);position:relative}
+.photo-upload-zone:hover,.photo-upload-zone.drag-over{border-color:var(--rose);background:var(--bg4)}
+.photo-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.puz-icon{font-size:28px;margin-bottom:7px}
+.puz-title{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.puz-sub{font-size:12px;color:var(--txt-lt)}
+.upload-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;display:none;margin-top:10px}
+.upload-bar-fill{height:100%;width:0;background:var(--rose-grd);transition:width .3s ease}
+.photo-grid-admin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.photo-adm-item{position:relative;aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--border2)}
+.photo-adm-item img{width:100%;height:100%;object-fit:cover}
+.photo-adm-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(198,40,40,.9);color:#fff;border:none;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.photo-adm-lbl-wrap{position:absolute;bottom:0;left:0;right:0;background:rgba(42,26,32,.7);padding:4px 6px}
+.photo-adm-lbl{width:100%;background:transparent;border:none;color:#fff;font-size:10px;outline:none}
+.photo-msg{font-size:13px;font-weight:600;color:#2e7d32;margin-top:8px;display:none}
+.ah-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.ah-row:last-child{border-bottom:none}
+.ah-chk{accent-color:var(--rose);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+.ah-day{width:88px;font-size:14px;font-weight:500;color:var(--txt);cursor:pointer}
+.ah-time{padding:7px 10px;background:var(--bg);border:1px solid var(--border2);border-radius:7px;font-size:13px;color:var(--txt);outline:none;transition:border-color var(--tf)}
+.ah-time:focus{border-color:var(--rose)}
+.ah-sep{font-size:12px;color:var(--txt-lt)}
+.ah-status{font-size:12px;font-weight:700;min-width:52px}
+
+/* ═══════════════════════════════
+   ANIMATIONS
+═══════════════════════════════ */
+.reveal{opacity:1;transform:none}
+.reveal.visible{opacity:1;transform:none}
+
+/* ═══════════════════════════════
+   RESPONSIVE MOBILE
+═══════════════════════════════ */
+@media(max-width:860px){
+  #navbar{padding:0 14px;height:58px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .btn-book-nav{padding:8px 16px;font-size:12px}
+  .btn-admin-nav{padding:6px 11px;font-size:11px}
+  .mobile-menu{top:58px}
+  #hero{padding-top:58px}
+  .hero-img-wrap{height:280px}
+  .hero-title{font-size:clamp(32px,9vw,52px)}
+  .hero-content{padding:0 18px 28px}
+  .hero-btns{flex-direction:column;align-items:stretch;gap:8px}
+  .btn-hero-main,.btn-hero-sec{width:100%;justify-content:center}
+  .main-wrap{grid-template-columns:1fr;gap:0;padding:0 14px 80px}
+  .sidebar{position:static;margin-top:0}
+  .card{border-radius:var(--r-lg);margin-bottom:12px}
+  .card-head{padding:18px 18px 0}
+  .card-body{padding:0 18px 18px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:5px;padding:0 18px 18px}
+  .svc-row{padding:11px 12px;gap:10px}
+  .svc-thumb-wrap,.svc-thumb{width:50px;height:50px}
+  .svc-dur{display:none}
+  .bw{border-radius:var(--r-lg)}
+  .bw-body{padding:14px}
+  .date-grid{grid-template-columns:repeat(4,1fr)}
+  .time-grid{grid-template-columns:repeat(4,1fr)}
+  .contact-card{border-radius:var(--r-lg)}
+  #btn-wa{bottom:18px;right:14px;width:52px;height:52px}
+  .admin-panel{max-height:96vh;border-radius:var(--r-lg)}
+  .admin-area{padding:16px}
+  .af-2col{grid-template-columns:1fr}
+  .rdv-topbar{flex-direction:column}
+  .rdv-search{width:100%}
+  .overlay{padding:10px}
+  .modal-box{border-radius:var(--r-lg);max-height:90vh}
+  .modal-body{padding:16px 20px 20px}
+  .m-2col{grid-template-columns:1fr}
+  .steps-bar{padding:12px 20px 0}
+  .photo-grid-admin{grid-template-columns:repeat(3,1fr)}
+  .badges-row{padding:16px 14px 0;gap:7px}
+}
+@media(max-width:400px){
+  .date-grid{grid-template-columns:repeat(3,1fr)}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .photo-grid-admin{grid-template-columns:repeat(2,1fr)}
+  .hero-title{font-size:30px}
+}
+
+.lang-btn{position:fixed;bottom:88px;right:16px;z-index:799;width:46px;height:46px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;color:var(--rose);box-shadow:0 3px 14px rgba(192,99,122,.2);transition:all .2s ease;}
+.lang-btn:hover{background:var(--bg3);transform:scale(1.1)}
+</style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-img" id="nav-av-wrap">
+      <div id="nav-av-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px">💅</div>
+      <img id="nav-av-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+      <input type="file" class="nav-logo-img-input" accept="image/*" onchange="changeAvatar(this)">
+    </div>
+    <a href="#" class="nav-logo-txt" id="nav-logo-txt">Mon<em>Studio</em></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services-sec">Prestations</a></li>
+    <li><a href="#gallery-sec">Galerie</a></li>
+    <li><a href="#avis-sec">Avis</a></li>
+    <li><a href="#map-sec">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-admin-nav" onclick="openAdmin()">
+      <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 110 10A5 5 0 0112 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
+      <span>Admin</span>
+    </button>
+    <button class="btn-book-nav" onclick="openModal()">Réserver →</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobile-menu">
+  <nav>
+    <a href="#services-sec" onclick="closeMenu()">Prestations</a>
+    <a href="#gallery-sec" onclick="closeMenu()">Galerie</a>
+    <a href="#avis-sec" onclick="closeMenu()">Avis</a>
+    <a href="#map-sec" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <button class="btn-mob-book" onclick="closeMenu();openModal()">Réserver un rendez-vous →</button>
+    <button class="btn-mob-admin" onclick="closeMenu();openAdmin()">⚙ Admin</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img-wrap">
+    <img class="hero-img" id="hero-img"
+      src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&h=500&fit=crop&q=85"
+      alt="Studio onglerie" loading="eager" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Studio ouvert · Réservation en ligne
+      </div>
+      <h1 class="hero-title" id="d-name">Mon<em>Studio</em></h1>
+      <p class="hero-sub-txt" id="d-tagline">Spécialiste en soins des ongles</p>
+      <div class="hero-btns">
+        <button class="btn-hero-main" onclick="openModal()">احجزي عبر واتساب</button>
+        <button class="btn-hero-sec"
+          onclick="document.getElementById('gallery-sec').scrollIntoView({behavior:'smooth'})">
+          Voir la galerie
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BADGES -->
+<div class="badges-row">
+  <span class="info-badge open">🟢 Ouvert maintenant</span>
+  <span class="info-badge">📅 حجز سريع</span>
+  <span class="info-badge">💳 كاش · CIB</span>
+  <span class="info-badge">✨ منتجات ممتازة</span>
+</div>
+
+<!-- GRILLE PRINCIPALE -->
+<div class="main-wrap" style="margin-top:20px">
+
+  <main>
+
+    <!-- PRESTATIONS -->
+    <article class="card reveal" id="services-sec" style="transition-delay:.05s">
+      <div class="card-head">
+        <div>
+          <h2 class="sec-title">Nos <em>prestations</em></h2>
+        </div>
+        <button class="card-lk" onclick="openModal()">Réserver →</button>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 16px"></div>
+      <div class="card-body" id="services-list">
+        <p style="font-size:13px;color:var(--txt-lt);text-align:center;padding:20px 0">
+          Ajoutez vos services depuis Admin → Services
+        </p>
+      </div>
+    </article>
+
+    <!-- GALERIE -->
+    <article class="card reveal" id="gallery-sec" style="transition-delay:.10s">
+      <div class="card-head">
+        <h2 class="sec-title">Galerie <em>réalisations</em></h2>
+        <span class="card-lk" id="gallery-counter"></span>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 14px"></div>
+      <div id="gallery-container">
+        <div class="gallery-grid">
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop" alt="Pose gel" loading="lazy"><div class="g-over"><span class="g-lbl">Pose gel</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop&crop=top" alt="Nail art" loading="lazy"><div class="g-over"><span class="g-lbl">Nail art</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=400&h=400&fit=crop" alt="Baby boomer" loading="lazy"><div class="g-over"><span class="g-lbl">Baby boomer</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop&crop=bottom" alt="French" loading="lazy"><div class="g-over"><span class="g-lbl">French</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop&crop=left" alt="Ombré" loading="lazy"><div class="g-over"><span class="g-lbl">Ombré</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop&crop=right" alt="Nail art" loading="lazy"><div class="g-over"><span class="g-lbl">Nail art géo</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- AVIS -->
+    <article class="card reveal" id="avis-sec" style="transition-delay:.15s">
+      <div class="card-head">
+        <h2 class="sec-title">Avis <em>clientes</em></h2>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 14px"></div>
+      <div class="card-body">
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <p class="avis-txt">"La meilleure de toutes, merci pour ton professionnalisme, ta gentillesse et surtout la qualité de ton travail."</p>
+          <div class="avis-author">— Sabrina K.</div>
+        </div>
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <p class="avis-txt">"Ambiance chaleureuse, très satisfaite de la qualité du travail. Bonne continuation."</p>
+          <div class="avis-author">— Sophia M.</div>
+        </div>
+        <div class="avis-card">
+          <div class="avis-stars">★★★★★</div>
+          <p class="avis-txt">"Résultat magnifique, exactement ce que je voulais. Je reviendrai sans hésiter !"</p>
+          <div class="avis-author">— Lina B.</div>
+        </div>
+        <button class="btn-google" id="btn-google">
+          🌟 Lire tous les avis sur Google
+        </button>
+      </div>
+    </article>
+
+    <!-- FAQ -->
+    <article class="card reveal" style="transition-delay:.20s">
+      <div class="card-head">
+        <h2 class="sec-title">Questions <em>fréquentes</em></h2>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 14px"></div>
+      <div class="card-body">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Combien de temps tient le semi-permanent ?
+            <span>▾</span>
+          </button>
+          <div class="faq-a">En général 2 à 3 semaines selon la nature de l'ongle et votre routine.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Puis-je faire un nail art personnalisé ?
+            <span>▾</span>
+          </button>
+          <div class="faq-a">Oui ! Apportez votre photo d'inspiration et nous réaliserons votre nail art sur mesure.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Comment se passe la dépose ?
+            <span>▾</span>
+          </button>
+          <div class="faq-a">La dépose se fait en douceur sans abîmer l'ongle naturel, suivi d'un soin nourrissant.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Acceptez-vous les rendez-vous de dernière minute ?
+            <span>▾</span>
+          </button>
+          <div class="faq-a">Selon les disponibilités ! Contactez-nous sur WhatsApp pour vérifier les créneaux disponibles.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HORAIRES -->
+    <article class="card reveal" style="transition-delay:.25s">
+      <div class="card-head">
+        <h2 class="sec-title">Horaires <em>d'ouverture</em></h2>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 14px"></div>
+      <div class="card-body" id="hours-display"></div>
+    </article>
+
+    <!-- MAP -->
+    <article class="card reveal" id="map-sec" style="transition-delay:.30s">
+      <div class="card-head">
+        <h2 class="sec-title">Contact & <em>Accès</em></h2>
+      </div>
+      <div class="rose-hr" style="margin:0 22px 14px"></div>
+      <div class="card-body" style="padding-bottom:0">
+        <div class="map-addr" id="d-address">Adresse à configurer dans Admin</div>
+        <div class="map-city" id="d-city-zip"></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+          <a id="d-wa-btn" href="#"
+            style="flex:1;padding:11px;background:var(--rose-grd);color:#fff;border:none;border-radius:var(--r-md);font-size:13px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(192,99,122,.35)">
+            💬 Écrire sur WhatsApp
+          </a>
+          <button onclick="openModal()"
+            style="flex:1;padding:11px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-md);font-size:13px;font-weight:700;color:var(--txt-md)">
+            Voir les tarifs
+          </button>
+        </div>
+      </div>
+      <div id="map-container"></div>
+      <div class="map-bar" style="padding-top:14px">
+        <button class="btn-maps" onclick="openGoogleMaps()">
+          📍 Ouvrir dans Google Maps
+        </button>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sidebar">
+
+      <!-- Widget réservation -->
+      <div class="bw reveal" style="transition-delay:.08s">
+        <div class="bw-top">
+          <div class="bw-logo" id="bw-logo-wrap">
+            <div id="bw-logo-ph" style="font-size:24px;display:flex;align-items:center;justify-content:center;width:100%;height:100%">💅</div>
+            <img id="bw-logo-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:12px;position:absolute;inset:0">
+          </div>
+          <div class="bw-title">Réserver <em>en ligne</em></div>
+          <div class="bw-sub">Choisissez votre créneau</div>
+        </div>
+        <div class="bw-body">
+          <div class="bw-field">
+            <label class="bw-lbl">Prestation</label>
+            <select class="bw-sel" id="w-service"></select>
+          </div>
+          <div class="bw-field">
+            <label class="bw-lbl">Date</label>
+            <div class="date-grid" id="w-dates"></div>
+          </div>
+          <div class="bw-field">
+            <label class="bw-lbl">Heure</label>
+            <div class="time-grid">
+              <button class="t-slot" onclick="pickTime(this)">09:00</button>
+              <button class="t-slot" onclick="pickTime(this)">09:30</button>
+              <button class="t-slot taken">10:00</button>
+              <button class="t-slot" onclick="pickTime(this)">10:30</button>
+              <button class="t-slot" onclick="pickTime(this)">11:00</button>
+              <button class="t-slot taken">11:30</button>
+              <button class="t-slot" onclick="pickTime(this)">14:00</button>
+              <button class="t-slot" onclick="pickTime(this)">14:30</button>
+              <button class="t-slot" onclick="pickTime(this)">15:00</button>
+            </div>
+          </div>
+          <button class="bw-cta" onclick="openModal()">Continuer →</button>
+          <p class="bw-note">تأكيد فوري · بدون رسوم</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-card reveal" style="transition-delay:.14s">
+        <div class="c-item" id="contact-phone-row">
+          <div class="c-icon">📞</div>
+          <div><div class="c-lbl">Téléphone</div><a href="tel:" class="c-val" id="d-phone">—</a></div>
+        </div>
+        <div class="c-item" id="contact-insta-row">
+          <div class="c-icon">📸</div>
+          <div><div class="c-lbl">Instagram</div><a href="#" class="c-val" id="d-instagram">—</a></div>
+        </div>
+        <div class="c-item" id="contact-email-row">
+          <div class="c-icon">📧</div>
+          <div><div class="c-lbl">Email</div><a href="mailto:" class="c-val" id="d-email">—</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" style="background:#25D366;font-size:18px">💬</div>
+          <div><div class="c-lbl">WhatsApp</div><a id="d-wa" href="#" class="c-val">Message direct</a></div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+</div>
+
+<button class="lang-btn" id="lang-btn" onclick="toggleLang()"><span id="lang-label">عر</span></button>
+<!-- WHATSAPP -->
+<a id="btn-wa" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.552 4.093 1.512 5.812L0 24l6.388-1.488A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.832 9.832 0 01-5.13-1.383l-.368-.218-3.793.882.918-3.689-.24-.378A9.823 9.823 0 012.182 12C2.182 6.574 6.574 2.182 12 2.182S21.818 6.574 21.818 12 17.426 21.818 12 21.818z"/></svg>
+</a>
+
+<!-- MODAL RÉSERVATION -->
+<div class="overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <h2 class="modal-title">Réservation <em>en ligne</em></h2>
+        <p class="modal-sub" id="modal-sub-txt">Choisissez votre prestation</p>
+      </div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="steps-bar">
+      <div class="step-bar" id="sb1"></div>
+      <div class="step-bar" id="sb2"></div>
+      <div class="step-bar" id="sb3"></div>
+    </div>
+    <div class="modal-body">
+      <div class="m-step" id="ms1">
+        <p class="step-lbl">Étape 1/3 — Vos informations</p>
+        <div class="m-2col">
+          <div class="m-field"><label class="m-lbl">Prénom *</label><input type="text" class="m-inp" id="f-prenom" placeholder="Votre prénom" autocomplete="given-name"></div>
+          <div class="m-field"><label class="m-lbl">Nom *</label><input type="text" class="m-inp" id="f-nom" placeholder="Votre nom" autocomplete="family-name"></div>
+        </div>
+        <div class="m-field"><label class="m-lbl">Téléphone *</label><input type="tel" class="m-inp" id="f-tel" placeholder="0550 ..."></div>
+        <div class="m-field"><label class="m-lbl">Email</label><input type="email" class="m-inp" id="f-email" placeholder="votre@email.com"></div>
+        <div class="m-actions"><button class="btn-m-next" onclick="goStep(2)">Choisir ma prestation →</button></div>
+      </div>
+      <div class="m-step" id="ms2">
+        <p class="step-lbl">Étape 2/3 — Prestation & créneau</p>
+        <div class="m-field"><label class="m-lbl">Prestation *</label><select class="m-sel" id="f-service"></select></div>
+        <div class="m-2col">
+          <div class="m-field"><label class="m-lbl">Date *</label><input type="date" class="m-inp" id="f-date"></div>
+          <div class="m-field"><label class="m-lbl">Heure *</label>
+            <select class="m-sel" id="f-time">
+              <option>09:00</option><option>09:30</option><option>10:00</option>
+              <option>10:30</option><option>11:00</option><option>11:30</option>
+              <option>14:00</option><option>14:30</option><option>15:00</option>
+              <option>15:30</option><option>16:00</option><option>16:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="m-field"><label class="m-lbl">Message</label><textarea class="m-area" id="f-note" placeholder="Style souhaité, allergies..."></textarea></div>
+        <div class="m-actions"><button class="btn-m-back" onclick="goStep(1)">← Retour</button><button class="btn-m-next" onclick="goStep(3)">Vérifier →</button></div>
+      </div>
+      <div class="m-step" id="ms3">
+        <p class="step-lbl">Étape 3/3 — Confirmation</p>
+        <div class="recap-box" id="recap-box"></div>
+        <div class="m-actions">
+          <button class="btn-m-back" onclick="goStep(2)">← Modifier</button>
+          <button class="btn-m-confirm" id="btn-confirm" onclick="submitBooking()">Confirmer</button>
+        </div>
+        <p class="modal-note" id="modal-note">Email de confirmation automatique</p>
+      </div>
+      <div class="m-step" id="ms-ok">
+        <div class="success-wrap">
+          <span class="success-icon">💅</span>
+          <h3 class="success-h">RDV <em>confirmé !</em></h3>
+          <p class="success-p">Merci pour votre réservation.<br>À très bientôt dans notre studio !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ESPACE ADMIN -->
+<div id="admin-overlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="admin-panel">
+    <div class="admin-topbar">
+      <h2 class="admin-top-title">Espace <em>Admin</em></h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-login" id="admin-login">
+      <div class="al-icon">💅</div>
+      <h3 class="al-title">Connexion</h3>
+      <p class="al-sub">Mot de passe propriétaire</p>
+      <div class="al-field"><input type="password" class="al-inp" id="al-pw" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+      <button class="btn-al" onclick="loginAdmin()">Accéder</button>
+      <p class="al-err" id="al-err">Mot de passe incorrect</p>
+      <p class="al-hint">Défaut : admin2025</p>
+    </div>
+    <div id="admin-content" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('rdv',this)">Rendez-vous</button>
+        <button class="admin-tab" onclick="switchTab('services',this)">Services</button>
+        <button class="admin-tab" onclick="switchTab('photos',this)">Photos</button>
+        <button class="admin-tab" onclick="switchTab('salon',this)">Salon</button>
+        <button class="admin-tab" onclick="switchTab('horaires',this)">Horaires</button>
+      </div>
+      <div class="admin-scroll"><div class="admin-area">
+
+        <!-- RDV -->
+        <div class="atab active" id="atab-rdv">
+          <div class="rdv-topbar">
+            <h3 class="admin-st" style="margin-bottom:0">Rendez-vous <em>reçus</em> <span id="rdv-badge" style="font:400 13px 'DM Sans';color:var(--txt-lt)"></span></h3>
+            <button class="btn-export" onclick="exportCSV()">📊 Exporter Excel</button>
+          </div>
+          <input type="search" class="rdv-search" id="rdv-search" placeholder="Rechercher..." oninput="renderRdvList()" style="margin-bottom:12px">
+          <div id="rdv-list"></div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="atab" id="atab-services">
+          <h3 class="admin-st">Ajouter un <em>service</em></h3>
+          <div class="af-field">
+            <label class="af-lbl">Photo de la prestation</label>
+            <div class="af-thumb-row">
+              <img class="af-thumb-preview" id="as-img-preview" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop" alt="">
+              <div>
+                <button class="btn-af-photo">
+                  <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-8.5-5.5l-2.51 3.01L7 14l-3 4h16l-5-6.5z"/></svg>
+                  Uploader depuis le téléphone
+                  <input type="file" accept="image/*" onchange="handleServicePhoto(this,'as-img-preview','as-img-data')">
+                </button>
+                <input type="hidden" id="as-img-data">
+                <p style="font-size:11px;color:var(--txt-lt);margin-top:5px">ou lien URL :</p>
+                <input type="url" class="af-inp" id="as-img-url" placeholder="https://..." oninput="document.getElementById('as-img-preview').src=this.value" style="margin-top:5px;font-size:13px;padding:8px 12px">
+              </div>
+            </div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Nom *</label><input type="text" class="af-inp" id="as-name" placeholder="Pose en gel"></div>
+            <div class="af-field"><label class="af-lbl">Catégorie</label><input type="text" class="af-inp" id="as-cat" placeholder="Manucure · Gel · Soins"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">السعر (DA) *</label><input type="number" class="af-inp" id="as-price" placeholder="2500" min="0"></div>
+            <div class="af-field"><label class="af-lbl">Durée</label><input type="text" class="af-inp" id="as-dur" placeholder="60 min"></div>
+          </div>
+          <div class="af-field"><label class="af-lbl">Description</label><textarea class="af-area" id="as-desc" placeholder="Courte description..."></textarea></div>
+          <button class="btn-af" onclick="addService()">Ajouter ce service</button>
+          <div class="af-ok" id="as-ok">Service ajouté !</div>
+          <div class="af-sep"></div>
+          <h3 class="admin-st">Services <em>actuels</em></h3>
+          <div id="admin-svc-list"></div>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="atab" id="atab-photos">
+          <h3 class="admin-st">Photos <em>galerie</em></h3>
+          <p style="font-size:13px;color:var(--txt-lt);margin-bottom:14px">Uploadez vos photos depuis le téléphone.</p>
+          <div class="photo-upload-zone" id="photo-drop">
+            <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(this.files)">
+            <div class="puz-icon">📷</div>
+            <div class="puz-title">Appuyer pour sélectionner des photos</div>
+            <div class="puz-sub">Plusieurs photos · Compressées automatiquement</div>
+          </div>
+          <div class="upload-bar" id="upload-bar"><div class="upload-bar-fill" id="upload-bar-fill"></div></div>
+          <div class="photo-msg" id="photo-msg"></div>
+          <div class="af-sep"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 class="admin-st" style="margin-bottom:0">Photos <em>actuelles</em></h3>
+            <button onclick="clearGallery()" style="background:rgba(198,40,40,.08);color:#c62828;border:1px solid rgba(198,40,40,.2);padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer">Tout supprimer</button>
+          </div>
+          <div class="photo-grid-admin" id="photo-grid-admin">
+            <p style="font-size:13px;color:var(--txt-lt);grid-column:1/-1">Aucune photo — photos par défaut affichées.</p>
+          </div>
+        </div>
+
+        <!-- SALON -->
+        <div class="atab" id="atab-salon">
+          <h3 class="admin-st">Informations <em>du salon</em></h3>
+          <div class="af-info">
+            <div class="af-info-title">EmailJS — Recevoir les réservations par email</div>
+            <p class="af-info-text">Compte gratuit sur <a href="https://www.emailjs.com" target="_blank">emailjs.com</a> → Gmail → Template avec <code>{{client_name}}</code> <code>{{service}}</code> <code>{{rdv_date}}</code> <code>{{client_phone}}</code></p>
+            <div class="af-2col" style="margin-top:10px">
+              <div class="af-field"><label class="af-lbl">Public Key</label><input type="text" class="af-inp" id="ej-pk" placeholder="abc123..."></div>
+              <div class="af-field"><label class="af-lbl">Service ID</label><input type="text" class="af-inp" id="ej-sid" placeholder="service_gmail"></div>
+            </div>
+            <div class="af-field"><label class="af-lbl">Template ID</label><input type="text" class="af-inp" id="ej-tid" placeholder="template_rdv"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Nom du salon *</label><input type="text" class="af-inp" id="i-name" placeholder="Rosy Institut"></div>
+            <div class="af-field"><label class="af-lbl">Téléphone</label><input type="tel" class="af-inp" id="i-phone" placeholder="0552 ..."></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Adresse</label><input type="text" class="af-inp" id="i-address" placeholder="Rue ..."></div>
+            <div class="af-field"><label class="af-lbl">Ville</label><input type="text" class="af-inp" id="i-city" placeholder="Alger"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Code postal / Wilaya</label><input type="text" class="af-inp" id="i-zip" placeholder="16000"></div>
+            <div class="af-field"><label class="af-lbl">WhatsApp (sans +)</label><input type="text" class="af-inp" id="i-wa" placeholder="213552..."></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Email</label><input type="email" class="af-inp" id="i-email" placeholder="contact@..."></div>
+            <div class="af-field"><label class="af-lbl">Instagram</label><input type="text" class="af-inp" id="i-instagram" placeholder="@monstudio"></div>
+          </div>
+          <div class="af-field"><label class="af-lbl">Description</label><textarea class="af-area" id="i-about" placeholder="Présentez votre salon..."></textarea></div>
+          <div class="af-field"><label class="af-lbl">Lien Google Reviews</label><input type="url" class="af-inp" id="i-google-reviews" placeholder="https://maps.google.com/..."></div>
+          <div class="af-field"><label class="af-lbl">Google Maps iframe src</label><input type="url" class="af-inp" id="i-maps" placeholder="https://www.google.com/maps/embed?..."></div>
+          <button class="btn-af-outline" onclick="saveSalon()">Sauvegarder</button>
+          <div class="af-ok" id="i-ok">Informations mises à jour !</div>
+        </div>
+
+        <!-- HORAIRES -->
+        <div class="atab" id="atab-horaires">
+          <h3 class="admin-st">Gérer les <em>horaires</em></h3>
+          <div id="hours-admin"></div>
+          <button class="btn-af-outline" onclick="saveHours()" style="margin-top:14px">Sauvegarder</button>
+          <div class="af-ok" id="h-ok">Horaires mis à jour !</div>
+        </div>
+
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CONFIG={adminPassword:'admin2025',emailjs:{publicKey:'',serviceId:'',templateId:''},whatsappNumber:'',whatsappMsg:'السلام عليكم، أريد حجز موعد 💅'};
+const DEMO_DATA={
+  salon:{name:'Nails by Rima',address:'12 Rue Didouche Mourad',city:'Alger',zip:'16000',phone:'0550 12 34 56',email:'contact@nailsbyrima.dz',instagram:'@nails.by.rima',wa:'213550123456',about:'مرحباً بكم في صالون Nails by Rima، صالونكم المتخصص في العناية بالأظافر بالجزائر العاصمة. خدمات احترافية بمنتجات عالية الجودة.',maps:'',googleReviews:'https://maps.google.com'},
+  hours:{'Lundi':{open:true,from:'09:00',to:'18:00'},'Mardi':{open:true,from:'09:00',to:'18:00'},'Mercredi':{open:true,from:'09:00',to:'18:00'},'Jeudi':{open:true,from:'09:00',to:'18:00'},'Vendredi':{open:false,from:'09:00',to:'18:00'},'Samedi':{open:true,from:'09:00',to:'17:00'},'Dimanche':{open:false,from:'09:00',to:'17:00'}},
+  services:[
+    {id:1,cat:'Gel & Extensions',name:'Pose gel complète',price:2800,dur:'60 min',desc:'Pose gel sur ongles naturels, tenue 4 semaines.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop'},
+    {id:2,cat:'Gel & Extensions',name:'Remplissage gel',price:1800,dur:'45 min',desc:'Remplissage et remise en forme.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&crop=top'},
+    {id:3,cat:'Gel & Extensions',name:'Extension capsules',price:3200,dur:'75 min',desc:'Rallongement avec capsules, longueur au choix.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&crop=bottom'},
+    {id:4,cat:'Nail Art',name:'Nail art créatif',price:500,dur:'+ 30 min',desc:'Motifs floraux, géométriques, paillettes.',img:'https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=200&h=200&fit=crop'},
+    {id:5,cat:'Nail Art',name:'Baby boomer / Ombré',price:600,dur:'+ 20 min',desc:'Dégradé délicat effet naturel lumineux.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&crop=left'},
+    {id:6,cat:'Soins',name:'Manucure classique',price:1200,dur:'40 min',desc:'Soin complet mains, limage, cuticules, vernis.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&crop=right'},
+    {id:7,cat:'Soins',name:'Vernis semi-permanent',price:1500,dur:'50 min',desc:'Brillance 2-3 semaines, retrait en douceur.',img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'},
+    {id:8,cat:'Soins',name:'Dépose gel + soin',price:800,dur:'30 min',desc:'Dépose douce + soin nourrissant.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=200&h=200&fit=crop&crop=entropy'}
+  ],
+  gallery:[
+    {id:1,src:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop&q=80',label:'Pose gel nude'},
+    {id:2,src:'https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=600&h=600&fit=crop&q=80',label:'Nail art floral'},
+    {id:3,src:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop&crop=top&q=80',label:'Baby boomer'},
+    {id:4,src:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop&crop=bottom&q=80',label:'Gel coloré'},
+    {id:5,src:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop&crop=left&q=80',label:'French élégante'},
+    {id:6,src:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=600&fit=crop&crop=right&q=80',label:'Nail art géo'}
+  ],
+  emailjs:{pk:'',sid:'',tid:''},bookings:[],avatar:''
+};
+function db(){return DEMO_DATA;}
+function dbSave(d){}
+function freshData(){return DEMO_DATA;}
+function init(){const d=db();renderServices(d);renderHours(d);applyInfo(d);fillSelects(d);buildDates();renderMap(d);setupWA(d);initEJ(d);renderGallery(d);loadAvatar(d);}
+
+function applyInfo(d){
+  const s=d.salon;
+  const updateName=(el,n)=>{if(!el||!n)return;const p=n.split(' ');el.innerHTML=p[0]+(p.length>1?'<em>'+p.slice(1).join(' ')+'</em>':'');};
+  updateName(document.getElementById('nav-logo-txt'),s.name);
+  updateName(document.getElementById('d-name'),s.name);
+  const t=s.name?`Spécialiste en soins des ongles${s.city?' — '+s.city:''}`:' Spécialiste en soins des ongles';
+  setTxt('d-tagline',t);setTxt('d-about',s.about||'');
+  setTxt('d-address',s.address||'Adresse à configurer dans Admin');
+  setTxt('d-city-zip',[s.zip,s.city].filter(Boolean).join(' '));
+  if(s.phone){setLink('d-phone','tel:'+s.phone.replace(/\s/g,''),s.phone);show('contact-phone-row');}else hide('contact-phone-row');
+  if(s.email){setLink('d-email','mailto:'+s.email,s.email);show('contact-email-row');}else hide('contact-email-row');
+  if(s.instagram){setTxt('d-instagram',s.instagram);show('contact-insta-row');}else hide('contact-insta-row');
+  if(s.googleReviews){const bg=document.getElementById('btn-google');if(bg)bg.onclick=()=>window.open(s.googleReviews,'_blank');}
+  setTxt('modal-sub-txt',s.name?s.name+(s.city?' — '+s.city:''):'Choisissez votre prestation');
+  if(s.name){document.title=s.name+' — Onglerie Professionnelle';}
+}
+function setTxt(id,v){const e=document.getElementById(id);if(e)e.textContent=v||'';}
+function setLink(id,href,txt){const e=document.getElementById(id);if(e){e.href=href;e.textContent=txt;}}
+function show(id){const e=document.getElementById(id);if(e)e.style.display='';}
+function hide(id){const e=document.getElementById(id);if(e)e.style.display='none';}
+
+function loadAvatar(d){
+  if(d.avatar&&d.avatar.length>50){
+    const img=document.getElementById('nav-av-img');
+    const ph=document.getElementById('nav-av-placeholder');
+    const bwi=document.getElementById('bw-logo-img');
+    const bwph=document.getElementById('bw-logo-ph');
+    if(img){img.src=d.avatar;img.style.display='block';}
+    if(ph)ph.style.display='none';
+    if(bwi){bwi.src=d.avatar;bwi.style.display='block';}
+    if(bwph)bwph.style.display='none';
+  }
+}
+function changeAvatar(input){if(!input.files||!input.files[0])return;compress(input.files[0],400,.85,src=>{const d=db();d.avatar=src;dbSave(d);loadAvatar(d);});}
+function compress(file,maxPx,quality,cb){const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{let{width:w,height:h}=img;if(w>maxPx||h>maxPx){if(w>h){h=Math.round(h*maxPx/w);w=maxPx;}else{w=Math.round(w*maxPx/h);h=maxPx;}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',quality));};img.src=e.target.result;};reader.readAsDataURL(file);}
+
+function handleServicePhoto(input,previewId,dataId){if(!input.files||!input.files[0])return;compress(input.files[0],300,.8,src=>{document.getElementById(previewId).src=src;const hidden=document.getElementById(dataId);if(hidden)hidden.value=src;const urlInp=document.getElementById('as-img-url');if(urlInp)urlInp.value='';});}
+
+function renderServices(d){const el=document.getElementById('services-list');if(!el)return;if(!d.services.length){el.innerHTML='<p style="font-size:13px;color:var(--txt-lt);text-align:center;padding:20px 0">Ajoutez vos services depuis Admin → Services</p>';return;}const bycat={};d.services.forEach(s=>{(bycat[s.cat]=bycat[s.cat]||[]).push(s);});el.innerHTML='';Object.keys(bycat).forEach(cat=>{el.innerHTML+=`<div class="svc-cat-lbl">${cat}</div>`;bycat[cat].forEach(s=>{const thumb=s.img||'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';el.innerHTML+=`<div class="svc-row" onclick="openModal()"><div class="svc-thumb-wrap"><img class="svc-thumb" src="${thumb}" alt="${s.name}" loading="lazy"><div class="svc-thumb-ov"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg></div><input type="file" accept="image/*" class="svc-thumb-input" onchange="updateServicePhoto(event,${s.id})"></div><div class="svc-info"><div class="svc-name">${s.name}</div><div class="svc-desc">${s.desc||''}</div></div>${s.dur?`<span class="svc-dur">${s.dur}</span>`:''}<span class="svc-price">${s.price.toLocaleString('fr-DZ')} DA</span><button class="svc-btn-add" onclick="event.stopPropagation();openModal()">+</button></div>`;});});}
+
+function updateServicePhoto(event,id){if(!event.target.files||!event.target.files[0])return;compress(event.target.files[0],300,.8,src=>{const d=db();const s=d.services.find(s=>s.id===id);if(s){s.img=src;dbSave(d);renderServices(d);}});}
+
+function fillSelects(d){['w-service','f-service'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='<option value="">— Choisir —</option>';d.services.forEach(s=>{el.innerHTML+=`<option value="${s.id}">${s.name} — ${s.price}${s.dur?' ('+s.dur+')':''}</option>`;});});}
+
+function renderHours(d){const today=new Date().toLocaleDateString('fr-FR',{weekday:'long'});const todayCap=today[0].toUpperCase()+today.slice(1);const el=document.getElementById('hours-display');if(!el)return;el.innerHTML='';Object.keys(d.hours).forEach(day=>{const h=d.hours[day];const isToday=day===todayCap;el.innerHTML+=`<div class="h-row"><span class="h-day${isToday?' today':''}">${day}${isToday&&h.open?'<span class="badge-ouvert">Ouvert</span>':''}</span>${h.open?`<span class="h-time">${h.from.replace(':','h')} – ${h.to.replace(':','h')}</span>`:'<span class="h-closed">Fermé</span>'}</div>`;});}
+
+function renderGallery(d){const photos=(d||db()).gallery||[];const gc=document.getElementById('gallery-container');const counter=document.getElementById('gallery-counter');if(!gc)return;if(!photos.length){if(counter)counter.textContent='';return;}if(counter)counter.textContent=photos.length+' réalisation'+(photos.length>1?'s':'');gc.innerHTML='<div class="gallery-grid">'+photos.map(p=>`<div class="g-cell"><img src="${p.src}" alt="${p.label||''}" loading="lazy"><div class="g-over"><span class="g-lbl">${p.label||''}</span></div></div>`).join('')+'</div>';}
+
+function handleGalleryUpload(files){if(!files||!files.length)return;const bar=document.getElementById('upload-bar');const fill=document.getElementById('upload-bar-fill');const msg=document.getElementById('photo-msg');bar.style.display='block';let done=0;const total=files.length;const d=db();if(!d.gallery)d.gallery=[];Array.from(files).forEach(file=>{if(file.size>8*1024*1024){alert('"'+file.name+'" trop grande.');done++;return;}compress(file,1200,.82,src=>{d.gallery.push({id:Date.now()+Math.random(),src,label:file.name.replace(/\.[^.]+$/,'')});done++;fill.style.width=Math.round(done/total*100)+'%';if(done===total){dbSave(d);renderGallery(d);renderAdminPhotos();bar.style.display='none';fill.style.width='0%';msg.style.display='block';msg.textContent=total+' photo'+(total>1?'s':'')+' ajoutée'+(total>1?'s':'')+' !';setTimeout(()=>msg.style.display='none',3000);document.querySelector('#photo-drop input[type=file]').value='';}});});}
+function deleteGalleryPhoto(id){const d=db();d.gallery=d.gallery.filter(p=>p.id!=id);dbSave(d);renderGallery(d);renderAdminPhotos();}
+function clearGallery(){if(!confirm('Supprimer toutes les photos ?'))return;const d=db();d.gallery=[];dbSave(d);renderGallery(d);renderAdminPhotos();}
+function updatePhotoLabel(id,label){const d=db();const p=d.gallery.find(p=>p.id==id);if(p){p.label=label;dbSave(d);}}
+function renderAdminPhotos(){const d=db();const grid=document.getElementById('photo-grid-admin');if(!grid)return;const photos=d.gallery||[];if(!photos.length){grid.innerHTML='<p style="font-size:13px;color:var(--txt-lt);grid-column:1/-1">Aucune photo.</p>';return;}grid.innerHTML='';photos.forEach(p=>{const div=document.createElement('div');div.className='photo-adm-item';div.innerHTML=`<img src="${p.src}" alt="" loading="lazy"><button class="photo-adm-del" onclick="deleteGalleryPhoto('${p.id}')">✕</button><div class="photo-adm-lbl-wrap"><input class="photo-adm-lbl" value="${p.label||''}" onchange="updatePhotoLabel('${p.id}',this.value)" placeholder="Nom..."></div>`;grid.appendChild(div);});}
+
+function renderMap(d){const el=document.getElementById('map-container');if(!el)return;if(d.salon.maps){el.innerHTML=`<div class="map-wrap"><iframe src="${d.salon.maps}" allowfullscreen loading="lazy"></iframe></div>`;}else{el.innerHTML=`<div class="map-placeholder"><span style="font-size:36px">📍</span><p style="font-size:13px;color:var(--txt-lt)">Ajoutez Google Maps dans Admin → Salon</p></div>`;}}
+function openGoogleMaps(){const d=db();const q=[d.salon.address,d.salon.zip,d.salon.city].filter(Boolean).join(', ');window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'_blank');}
+
+function setupWA(d){const num=d.salon.wa||CONFIG.whatsappNumber;if(!num)return;const href='https://wa.me/'+num+'?text='+encodeURIComponent(CONFIG.whatsappMsg);['btn-wa','d-wa','d-wa-btn'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=href;});}
+function initEJ(d){const pk=d.emailjs?.pk||CONFIG.emailjs.publicKey;if(pk){try{emailjs.init(pk);}catch(e){}}}
+
+function buildDates(){const g=document.getElementById('w-dates');if(!g)return;g.innerHTML='';const days=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];const today=new Date();let added=0,i=1;while(added<5&&i<14){const dt=new Date(today);dt.setDate(today.getDate()+i++);if(dt.getDay()===0)continue;const btn=document.createElement('button');btn.className='d-btn'+(added===0?' active':'');btn.innerHTML=`<div class="d-name">${days[dt.getDay()]}</div><div class="d-num">${dt.getDate()}</div><div class="d-slots">${Math.floor(Math.random()*5+2)} places</div>`;btn.onclick=()=>{document.querySelectorAll('.d-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');};g.appendChild(btn);added++;}}
+function pickTime(btn){document.querySelectorAll('.t-slot').forEach(s=>s.classList.remove('active'));btn.classList.add('active');}
+
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+
+function toggleMenu(){const h=document.getElementById('hamburger');const m=document.getElementById('mobile-menu');h.classList.toggle('open');m.classList.toggle('open');}
+function closeMenu(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobile-menu').classList.remove('open');}
+document.addEventListener('click',e=>{const m=document.getElementById('mobile-menu');const h=document.getElementById('hamburger');if(m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))closeMenu();});
+
+function toggleFaq(btn){const item=btn.closest('.faq-item');item.classList.toggle('open');}
+
+function openModal(){document.getElementById('modal-overlay').classList.add('open');document.body.style.overflow='hidden';const t=new Date();t.setDate(t.getDate()+1);const iso=t.toISOString().split('T')[0];const di=document.getElementById('f-date');if(di){di.value=iso;di.min=iso;}goStep(1);}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+
+function goStep(n){['ms1','ms2','ms3','ms-ok'].forEach(id=>document.getElementById(id)?.classList.remove('active'));if(n==='ok'){document.getElementById('ms-ok').classList.add('active');[1,2,3].forEach(i=>document.getElementById('sb'+i)?.classList.add('done'));return;}document.getElementById('ms'+n)?.classList.add('active');[1,2,3].forEach(i=>document.getElementById('sb'+i)?.classList.toggle('done',i<n));if(n===3)buildRecap();}
+
+function buildRecap(){const sEl=document.getElementById('f-service');const sTxt=sEl?.options[sEl.selectedIndex]?.text||'—';const dateVal=document.getElementById('f-date')?.value||'';const dateStr=dateVal?new Date(dateVal+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'—';const sId=parseInt(sEl?.value);const sObj=db().services.find(s=>s.id===sId);document.getElementById('recap-box').innerHTML=`<div class="recap-row"><span class="recap-k">Client</span><span class="recap-v">${document.getElementById('f-prenom')?.value||''} ${document.getElementById('f-nom')?.value||''}</span></div><div class="recap-row"><span class="recap-k">Tél</span><span class="recap-v">${document.getElementById('f-tel')?.value||'—'}</span></div><div class="recap-row"><span class="recap-k">Prestation</span><span class="recap-v">${sTxt}</span></div><div class="recap-row"><span class="recap-k">Date</span><span class="recap-v">${dateStr}</span></div><div class="recap-row"><span class="recap-k">Heure</span><span class="recap-v">${document.getElementById('f-time')?.value||'—'}</span></div>${sObj?`<div class="recap-row"><span class="recap-k">السعر</span><span class="recap-v recap-price">${sObj.price} DA</span></div>`:''}`;}
+
+async function submitBooking(){const btn=document.getElementById('btn-confirm');btn.disabled=true;btn.textContent='Envoi...';const sEl=document.getElementById('f-service');const d=db();const sId=parseInt(sEl?.value);const sObj=d.services.find(s=>s.id===sId);const rdv={id:Date.now(),prenom:document.getElementById('f-prenom')?.value||'',nom:document.getElementById('f-nom')?.value||'',tel:document.getElementById('f-tel')?.value||'',email:document.getElementById('f-email')?.value||'',service:sEl?.options[sEl.selectedIndex]?.text||'',price:sObj?.price||'',date:document.getElementById('f-date')?.value||'',time:document.getElementById('f-time')?.value||'',note:document.getElementById('f-note')?.value||'',createdAt:new Date().toISOString()};d.bookings.push(rdv);dbSave(d);const pk=d.emailjs?.pk||CONFIG.emailjs.publicKey;if(pk){try{await emailjs.send(d.emailjs?.sid||CONFIG.emailjs.serviceId,d.emailjs?.tid||CONFIG.emailjs.templateId,{salon_name:d.salon.name,client_name:rdv.prenom+' '+rdv.nom,client_phone:rdv.tel,client_email:rdv.email,service:rdv.service,rdv_date:rdv.date,rdv_time:rdv.time,message:rdv.note||'—'});}catch(e){console.warn('EmailJS:',e);}}btn.disabled=false;btn.textContent='Confirmer';goStep('ok');}
+
+function openAdmin(){document.getElementById('admin-overlay').classList.add('open');document.body.style.overflow='hidden';document.getElementById('al-pw').value='';document.getElementById('al-err').style.display='none';}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow='';}
+function loginAdmin(){const pw=document.getElementById('al-pw').value;if(pw===(db().adminPw||CONFIG.adminPassword)){document.getElementById('admin-login').style.display='none';const ac=document.getElementById('admin-content');ac.style.display='flex';loadAdminForms();renderAdminSvcs();renderHoursAdmin();renderRdvList();renderAdminPhotos();}else{const e=document.getElementById('al-err');e.style.display='block';setTimeout(()=>e.style.display='none',3000);}}
+function switchTab(name,btn){document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.atab').forEach(c=>c.classList.remove('active'));btn.classList.add('active');document.getElementById('atab-'+name)?.classList.add('active');}
+function loadAdminForms(){const d=db();const s=d.salon;const ej=d.emailjs||{};[['i-name',s.name],['i-phone',s.phone],['i-address',s.address],['i-city',s.city],['i-zip',s.zip],['i-email',s.email],['i-instagram',s.instagram],['i-wa',s.wa],['i-about',s.about],['i-maps',s.maps],['i-google-reviews',s.googleReviews||''],['ej-pk',ej.pk],['ej-sid',ej.sid],['ej-tid',ej.tid]].forEach(([id,val])=>{const el=document.getElementById(id);if(el&&val)el.value=val;});}
+
+function addService(){const name=(document.getElementById('as-name')?.value||'').trim();const price=parseFloat(document.getElementById('as-price')?.value);if(!name||isNaN(price)){alert('Nom et prix obligatoires.');return;}const imgData=document.getElementById('as-img-data')?.value;const imgUrl=document.getElementById('as-img-url')?.value.trim();const img=imgData||imgUrl||'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';const d=db();d.services.push({id:Date.now(),cat:(document.getElementById('as-cat')?.value||'Prestations').trim(),name,price,dur:(document.getElementById('as-dur')?.value||'').trim(),desc:(document.getElementById('as-desc')?.value||'').trim(),img});dbSave(d);['as-name','as-cat','as-price','as-dur','as-desc','as-img-url','as-img-data'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('as-img-preview').src='https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';renderAdminSvcs();renderServices(d);fillSelects(d);flashOk('as-ok');}
+function deleteService(id){if(!confirm('Supprimer ?'))return;const d=db();d.services=d.services.filter(s=>s.id!==id);dbSave(d);renderAdminSvcs();renderServices(d);fillSelects(d);}
+function renderAdminSvcs(){const d=db();const el=document.getElementById('admin-svc-list');if(!el)return;if(!d.services.length){el.innerHTML='<p style="font-size:13px;color:var(--txt-lt)">Aucun service.</p>';return;}el.innerHTML='';d.services.forEach(s=>{const div=document.createElement('div');div.className='asvc-item';div.innerHTML=`<img class="asvc-thumb" src="${s.img||''}" alt="${s.name}" loading="lazy"><div class="asvc-info"><div class="asvc-name">${s.name}</div><div class="asvc-meta">${s.cat}${s.dur?' · '+s.dur:''}</div></div><div class="asvc-price">${s.price}</div><button class="btn-del" onclick="deleteService(${s.id})">Suppr.</button>`;el.appendChild(div);});}
+
+function saveSalon(){const d=db();d.salon={name:document.getElementById('i-name')?.value||'',phone:document.getElementById('i-phone')?.value||'',address:document.getElementById('i-address')?.value||'',city:document.getElementById('i-city')?.value||'',zip:document.getElementById('i-zip')?.value||'',email:document.getElementById('i-email')?.value||'',instagram:document.getElementById('i-instagram')?.value||'',wa:document.getElementById('i-wa')?.value||'',about:document.getElementById('i-about')?.value||'',maps:document.getElementById('i-maps')?.value||'',googleReviews:document.getElementById('i-google-reviews')?.value||''};d.emailjs={pk:document.getElementById('ej-pk')?.value||'',sid:document.getElementById('ej-sid')?.value||'',tid:document.getElementById('ej-tid')?.value||''};dbSave(d);applyInfo(d);renderMap(d);setupWA(d);initEJ(d);flashOk('i-ok');}
+
+function renderHoursAdmin(){const d=db();const el=document.getElementById('hours-admin');if(!el)return;el.innerHTML='';Object.keys(d.hours).forEach(day=>{const h=d.hours[day];const row=document.createElement('div');row.className='ah-row';row.innerHTML=`<input type="checkbox" class="ah-chk" id="hc-${day}" ${h.open?'checked':''}><label class="ah-day" for="hc-${day}">${day}</label><input type="time" class="ah-time" id="hf-${day}" value="${h.from}"><span class="ah-sep">à</span><input type="time" class="ah-time" id="ht-${day}" value="${h.to}"><span class="ah-status" id="hs-${day}" style="color:${h.open?'#2e7d32':'#c62828'}">${h.open?'✓ Ouvert':'✗ Fermé'}</span>`;el.appendChild(row);row.querySelector('#hc-'+day).addEventListener('change',function(){const st=document.getElementById('hs-'+day);st.textContent=this.checked?'✓ Ouvert':'✗ Fermé';st.style.color=this.checked?'#2e7d32':'#c62828';});});}
+function saveHours(){const d=db();Object.keys(d.hours).forEach(day=>{d.hours[day]={open:document.getElementById('hc-'+day)?.checked||false,from:document.getElementById('hf-'+day)?.value||'09:00',to:document.getElementById('ht-'+day)?.value||'17:00'};});dbSave(d);renderHours(d);flashOk('h-ok');}
+
+function renderRdvList(){const d=db();const search=(document.getElementById('rdv-search')?.value||'').toLowerCase();const el=document.getElementById('rdv-list');const badge=document.getElementById('rdv-badge');if(!el)return;if(badge)badge.textContent='('+d.bookings.length+')';const list=[...d.bookings].reverse().filter(b=>{if(!search)return true;return[b.prenom,b.nom,b.tel,b.service].join(' ').toLowerCase().includes(search);});if(!list.length){el.innerHTML=`<div class="rdv-empty"><span class="rdv-empty-icon">📅</span><p style="font-size:15px;font-weight:600;color:var(--txt-md)">${search?'Aucun résultat':'Aucune réservation'}</p><p style="font-size:13px">${search?'Essayez un autre terme.':'Les réservations apparaîtront ici.'}</p></div>`;return;}el.innerHTML='';list.forEach(b=>{const dateStr=b.date?new Date(b.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}):'—';const card=document.createElement('div');card.className='rdv-card';card.innerHTML=`<div class="rdv-head"><div><div class="rdv-client">${b.prenom} ${b.nom}</div><span class="rdv-badge">${b.service||'—'}</span></div><div class="rdv-date">${dateStr} · ${b.time||'—'}</div></div><div class="rdv-det">Tél : ${b.tel||'—'} · Email : ${b.email||'—'}${b.note?'<br>Note : '+b.note:''}<br><small>Reçu : ${new Date(b.createdAt).toLocaleString('fr-FR')}</small></div><button class="btn-del-rdv" onclick="deleteRdv(${b.id})">Supprimer</button>`;el.appendChild(card);});}
+function deleteRdv(id){if(!confirm('Supprimer ce rendez-vous ?'))return;const d=db();d.bookings=d.bookings.filter(b=>b.id!==id);dbSave(d);renderRdvList();}
+
+function exportCSV(){const d=db();if(!d.bookings.length){alert('Aucune réservation.');return;}const headers=['ID','Prénom','Nom','Téléphone','Email','Prestation','Prix','Date','Heure','Message','Reçu le'];const rows=d.bookings.map(b=>[b.id,b.prenom||'',b.nom||'',b.tel||'',b.email||'',b.service||'',b.price||'',b.date||'',b.time||'',(b.note||'').replace(/"/g,'""'),new Date(b.createdAt).toLocaleString('fr-FR')]);const csv=[headers,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='reservations-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);}
+
+function flashOk(id){const el=document.getElementById(id);if(!el)return;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('modal-overlay').classList.contains('open'))closeModal();if(document.getElementById('admin-overlay').classList.contains('open'))closeAdmin();}});
+
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+
+
+var currentLang='fr';
+var T={fr:{dir:'ltr',fnt:'DM Sans','nav1':'Prestations','nav2':'Galerie','nav3':'Avis','nav4':'Contact','btnBook':'Réserver \u2192','btnAdmin':'Admin','heroBadge':'Studio ouvert \u00b7 Réservation en ligne','heroMain':'Prendre Rendez-vous','heroSec':'Voir la galerie','badgeOpen':'Ouvert maintenant','badgeResa':'Réservation 2 min','badgePay':'كاش \u00b7 CIB','badgeProd':'منتجات ممتازة','secSvc':'Nos <em>prestations</em>','secGal':'Galerie <em>réalisations</em>','secAvis':'Avis <em>clientes</em>','secH':'Horaires <em>d\'ouverture</em>','secC':'Contact & <em>Accès</em>','btnMaps':'\ud83d\udccd Ouvrir dans Google Maps','bwTitle':'Réserver <em>en ligne</em>','bwSub':'Choisissez votre créneau','bwCta':'Continuer \u2192','bwNote':'Confirmation immédiate \u00b7 Sans frais','cPhone':'Téléphone','cInsta':'Instagram','cEmail':'Email','cWa':'WhatsApp','cWaVal':'Message direct','waBtn':'احجزي عبر واتساب','modTitle':'Réservation <em>en ligne</em>','step1':'Étape 1/3 — Vos informations','step2':'Étape 2/3 — Prestation & créneau','step3':'Étape 3/3 — Confirmation','fPrenom':'Prénom *','fNom':'Nom *','fTel':'Téléphone *','fEmail':'Email','fSvc':'Prestation *','fDate':'Date *','fTime':'Heure *','fNote':'Message','fNotePh':'Style souhaité, allergies...','btnNext1':'Choisir ma prestation \u2192','btnNext2':'Vérifier \u2192','btnBack':'\u2190 Retour','btnConfirm':'Confirmer','btnModif':'\u2190 Modifier','modNote':'Email de confirmation automatique','sucH':'RDV <em>confirmé !</em>','sucP':'Merci ! À très bientôt dans notre studio.','alTitle':'Connexion','alSub':'Mot de passe propriétaire','alPh':'Mot de passe','alBtn':'Accéder','alHint':'Défaut : admin2025','alErr':'Mot de passe incorrect','mobBook':'Réserver un rendez-vous \u2192','mobAdmin':'\u2699 Admin'},
+ar:{dir:'rtl',fnt:'Tajawal','nav1':'الخدمات','nav2':'المعرض','nav3':'الآراء','nav4':'اتصل بنا','btnBook':'\u2190 احجزي موعدك','btnAdmin':'الإدارة','heroBadge':'الصالون مفتوح \u00b7 حجز أونلاين','heroMain':'احجزي موعدك الآن','heroSec':'شاهدي أعمالنا','badgeOpen':'مفتوح الآن','badgeResa':'حجز في دقيقتين','badgePay':'كاش \u00b7 CIB','badgeProd':'منتجات ممتازة','secSvc':'خدماتنا <em>المميزة</em>','secGal':'معرض <em>أعمالنا</em>','secAvis':'آراء <em>العميلات</em>','secH':'أوقات <em>العمل</em>','secC':'تواصل <em>معنا</em>','btnMaps':'\ud83d\udccd فتح في خرائط جوجل','bwTitle':'احجزي <em>أونلاين</em>','bwSub':'اختاري موعدك المناسب','bwCta':'\u2190 متابعة','bwNote':'تأكيد فوري \u00b7 بدون رسوم','cPhone':'الهاتف','cInsta':'إنستقرام','cEmail':'البريد الإلكتروني','cWa':'واتساب','cWaVal':'راسلينا مباشرة','waBtn':'احجزي عبر واتساب','modTitle':'حجز <em>أونلاين</em>','step1':'الخطوة 1/3 — معلوماتك','step2':'الخطوة 2/3 — الخدمة والموعد','step3':'الخطوة 3/3 — التأكيد','fPrenom':'الاسم الأول *','fNom':'اللقب *','fTel':'الهاتف *','fEmail':'البريد الإلكتروني','fSvc':'الخدمة *','fDate':'التاريخ *','fTime':'الوقت *','fNote':'ملاحظة','fNotePh':'الستايل المطلوب، حساسية...','btnNext1':'\u2190 اختاري الخدمة','btnNext2':'\u2190 مراجعة','btnBack':'رجوع \u2192','btnConfirm':'تأكيد الحجز','btnModif':'تعديل \u2192','modNote':'تأكيد فوري برسالة تلقائية','sucH':'تم <em>الحجز !</em>','sucP':'شكراً ! نتطلع لاستقبالك في صالوننا.','alTitle':'تسجيل الدخول','alSub':'كلمة مرور المالكة','alPh':'كلمة المرور','alBtn':'دخول','alHint':'الافتراضي : admin2025','alErr':'كلمة المرور غير صحيحة','mobBook':'احجزي موعدك الآن \u2190','mobAdmin':'\u2699 الإدارة'}};
+
+function toggleLang(){currentLang=currentLang==='fr'?'ar':'fr';document.getElementById('lang-label').textContent=currentLang==='fr'?'عر':'FR';applyLang(currentLang);}
+
+function g(id){return document.getElementById(id);}
+function qs(sel){return document.querySelector(sel);}
+function qsa(sel){return document.querySelectorAll(sel);}
+function st(sel,v){var e=qs(sel);if(e)e.textContent=v;}
+function sh(sel,v){var e=qs(sel);if(e)e.innerHTML=v;}
+
+function applyLang(lang){
+  var t=T[lang];
+  document.documentElement.setAttribute('dir',t.dir);
+  document.body.style.direction=t.dir;
+  document.body.style.fontFamily="'"+t.fnt+"',sans-serif";
+  if(g('lang-label'))g('lang-label').textContent=lang==='fr'?'عر':'FR';
+  var nl=qsa('.nav-links a');
+  if(nl[0])nl[0].textContent=t.nav1;if(nl[1])nl[1].textContent=t.nav2;
+  if(nl[2])nl[2].textContent=t.nav3;if(nl[3])nl[3].textContent=t.nav4;
+  var ml=qsa('.mobile-menu nav a');
+  if(ml[0])ml[0].textContent=t.nav1;if(ml[1])ml[1].textContent=t.nav2;
+  if(ml[2])ml[2].textContent=t.nav3;if(ml[3])ml[3].textContent=t.nav4;
+  var bb=qs('.btn-book-nav');if(bb)bb.textContent=t.btnBook;
+  var ba=qs('.btn-admin-nav span');if(ba)ba.textContent=t.btnAdmin;
+  var mb=qs('.btn-mob-book');if(mb)mb.textContent=t.mobBook;
+  var ma=qs('.btn-mob-admin');if(ma)ma.textContent=t.mobAdmin;
+  var ey=qs('.hero-badge');if(ey)ey.innerHTML='<span class="hero-badge-dot"></span>'+t.heroBadge;
+  var hm=qs('.btn-hero-main');if(hm)hm.textContent=t.heroMain;
+  var hs=qs('.btn-hero-sec');if(hs)hs.textContent=t.heroSec;
+  var bdg=qsa('.info-badge');
+  if(bdg[0])bdg[0].innerHTML='<span style="width:8px;height:8px;border-radius:50%;background:#4caf50;display:inline-block;margin-right:5px"></span>'+t.badgeOpen;
+  if(bdg[1])bdg[1].textContent=t.badgeResa;
+  if(bdg[2])bdg[2].textContent=t.badgePay;
+  if(bdg[3])bdg[3].textContent=t.badgeProd;
+  sh('#services-sec .sec-title',t.secSvc);
+  sh('#gallery-sec .sec-title',t.secGal);
+  sh('#avis-sec .sec-title',t.secAvis);
+  qsa('.sec-title').forEach(function(el){
+    if(el.innerHTML.indexOf('ouverture')>-1||el.innerHTML.indexOf('أوقات')>-1)el.innerHTML=t.secH;
+    if(el.innerHTML.indexOf('Accès')>-1||el.innerHTML.indexOf('تواصل')>-1)el.innerHTML=t.secC;
+  });
+  st('.btn-maps',t.btnMaps);
+  sh('.bw-title',t.bwTitle);st('.bw-sub',t.bwSub);st('.bw-cta',t.bwCta);st('.bw-note',t.bwNote);
+  st('#contact-phone-row .c-lbl',t.cPhone);
+  st('#contact-insta-row .c-lbl',t.cInsta);
+  st('#contact-email-row .c-lbl',t.cEmail);
+  qsa('.c-item').forEach(function(item){
+    var lbl=item.querySelector('.c-lbl');
+    if(lbl&&(lbl.textContent==='WhatsApp'||lbl.textContent==='واتساب')){
+      lbl.textContent=t.cWa;
+      var val=item.querySelector('.c-val');
+      if(val&&(val.textContent==='Message direct'||val.textContent==='راسلينا مباشرة'))val.textContent=t.cWaVal;
+    }
+  });
+  var wab=g('d-wa-btn');if(wab)wab.textContent=t.waBtn;
+  sh('.modal-title',t.modTitle);
+  var sls=qsa('.step-lbl');
+  if(sls[0])sls[0].textContent=t.step1;if(sls[1])sls[1].textContent=t.step2;if(sls[2])sls[2].textContent=t.step3;
+  qsa('.m-lbl').forEach(function(l){
+    var txt=l.textContent.trim().replace(/\s*\*/,'');
+    if(txt.indexOf('Prénom')>-1||txt.indexOf('الاسم')>-1)l.textContent=t.fPrenom;
+    else if(txt.indexOf('Nom')>-1||txt.indexOf('اللقب')>-1)l.textContent=t.fNom;
+    else if(txt.indexOf('Tél')>-1||txt.indexOf('الهاتف')>-1)l.textContent=t.fTel;
+    else if(txt.indexOf('Email')>-1||txt.indexOf('البريد')>-1)l.textContent=t.fEmail;
+    else if(txt.indexOf('Prestation')>-1||txt.indexOf('الخدمة')>-1)l.textContent=t.fSvc;
+    else if(txt.indexOf('Date')>-1||txt.indexOf('التاريخ')>-1)l.textContent=t.fDate;
+    else if(txt.indexOf('Heure')>-1||txt.indexOf('الوقت')>-1)l.textContent=t.fTime;
+    else if(txt.indexOf('Message')>-1||txt.indexOf('ملاحظة')>-1)l.textContent=t.fNote;
+  });
+  var fn=g('f-note');if(fn)fn.placeholder=t.fNotePh;
+  var mnb=qsa('.btn-m-next');
+  if(mnb[0])mnb[0].textContent=t.btnNext1;if(mnb[1])mnb[1].textContent=t.btnNext2;
+  qsa('.btn-m-back').forEach(function(b){b.textContent=t.btnBack;});
+  var bc=g('btn-confirm');if(bc)bc.textContent=t.btnConfirm;
+  st('#modal-note',t.modNote);
+  sh('.success-h',t.sucH);st('.success-p',t.sucP);
+  st('.al-title',t.alTitle);st('.al-sub',t.alSub);
+  var alp=g('al-pw');if(alp)alp.placeholder=t.alPh;
+  st('.btn-al',t.alBtn);st('.al-hint',t.alHint);st('#al-err',t.alErr);
+}
+
+init();
+</script>
+</body>
+</html>
